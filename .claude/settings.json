@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -c \"Get-NetTCPConnection -State Listen -LocalPort 3000,3001,3002 -ErrorAction SilentlyContinue | Select LocalPort,OwningProcess\")",
+      "Bash(powershell -c \"Get-CimInstance Win32_Process -Filter 'ProcessId=13352' | Select ProcessId,CreationDate,CommandLine | Format-List\")",
+      "Bash(curl -s localhost:3000)",
+      "Bash(curl -s localhost:3000/_next/static/chunks/app/page.js)"
+    ]
+  }
+}
